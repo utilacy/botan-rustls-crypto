@@ -83,6 +83,7 @@ mod tests {
     /// implementation performs a real TLS handshake over a loopback socket with
     /// a stock rustls client running the reference `ring` provider
     #[test]
+    #[allow(deprecated)] // ring lacks post-quantum support, irrelevant for a test peer
     fn end_to_end_handshake_with_standard_client() {
         // Self-signed ECDSA P-256 cert for "localhost"
         let signed = rcgen::generate_simple_self_signed(vec!["localhost".to_string()]).unwrap();
